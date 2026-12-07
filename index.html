@@ -559,7 +559,93 @@
     .arch-node.highlight { border-color: var(--rust); background: rgba(185,74,44,.08); }
     .arch-node.highlight .arch-node-name { color: #fff; }
 
+    /* ── CMSLIGHT PRODUCT ── */
+    #product {
+      background: var(--ink); color: var(--paper);
+      padding-top: 9rem;
+      position: relative; overflow: hidden;
+    }
+    #product .section-label { color: rgba(245,240,232,.45); }
+    #product .section-title { color: var(--paper); }
+    .product-intro {
+      display: grid; grid-template-columns: 1.1fr 1fr;
+      gap: 5rem; align-items: end; margin-bottom: 4rem;
+    }
+    .product-lead {
+      font-size: 0.95rem; line-height: 1.8;
+      color: rgba(245,240,232,.68); margin-bottom: 1.75rem;
+    }
+    .product-features {
+      list-style: none; display: grid; grid-template-columns: 1fr 1fr;
+      gap: .75rem 1.5rem; margin-bottom: 2rem;
+    }
+    .product-features li {
+      font-size: 0.8rem; letter-spacing: 0.04em;
+      color: rgba(245,240,232,.88);
+      display: flex; gap: .6rem; align-items: baseline;
+    }
+    .product-features li::before { content: '→'; color: var(--gold); flex-shrink: 0; }
+    .product-subhead {
+      font-family: var(--font-mono);
+      font-size: 0.65rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: rgba(245,240,232,.4);
+      margin-bottom: 1.5rem;
+    }
+    .product-projects {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    }
+    .pproj {
+      display: block; text-decoration: none; color: inherit;
+      border: 1px solid rgba(245,240,232,.12);
+      background: rgba(245,240,232,.03);
+      transition: border-color .25s, transform .25s;
+    }
+    .pproj:hover { border-color: var(--rust); transform: translateY(-4px); }
+    .pproj-media {
+      position: relative; aspect-ratio: 16/9; overflow: hidden;
+      background: var(--paper);
+    }
+    .pproj-media img.cover {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .5s ease;
+    }
+    .pproj:hover .pproj-media img.cover { transform: scale(1.04); }
+    .pproj-logo-badge {
+      position: absolute; left: 1rem; bottom: 1rem;
+      background: #fff; padding: .4rem .6rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,.25);
+    }
+    .pproj-logo-badge img { height: 34px; width: auto; display: block; }
+    .pproj-media.logo-stage {
+      display: flex; align-items: center; justify-content: center;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(200,150,62,.18), transparent 55%),
+        linear-gradient(135deg, var(--paper), var(--cream));
+    }
+    .pproj-media.logo-stage img { width: 55%; max-width: 280px; height: auto; }
+    .pproj-body { padding: 1.5rem 1.75rem 1.75rem; }
+    .pproj-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: .5rem; display: block;
+    }
+    .pproj-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem; font-weight: 400; line-height: 1.2;
+      margin-bottom: .5rem;
+    }
+    .pproj-desc { font-size: 0.8rem; line-height: 1.75; color: rgba(245,240,232,.58); }
+    .pproj-link {
+      display: inline-block; margin-top: 1rem;
+      font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em;
+      color: var(--paper); border-bottom: 1px solid var(--rust); padding-bottom: 2px;
+    }
+
     @media (max-width: 900px) {
+      #product { padding-top: 6rem; }
+      .product-intro, .product-projects { grid-template-columns: 1fr; gap: 2rem; }
+      .product-features { grid-template-columns: 1fr; }
       nav { padding: 1rem 1.5rem; }
       .nav-links { display: none; }
       #home { grid-template-columns: 1fr; padding: 5rem 1.5rem 3rem; }
@@ -582,6 +668,7 @@
   <nav>
     <a class="nav-logo" href="#home"><img src="https://www.cmslight.cloud/images/light-cms-logo.png" alt="CMSLight Australia" /></a>
     <ul class="nav-links">
+      <li><a href="#product">CMSLight</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#platform">Platform</a></li>
@@ -591,6 +678,60 @@
     </ul>
     <a class="nav-cta" href="#contact">Start a project</a>
   </nav>
+
+  <!-- ── CMSLIGHT PRODUCT ── -->
+  <section id="product">
+    <div class="product-intro">
+      <div class="fade-up">
+        <div class="section-label">Our Product</div>
+        <h2 class="section-title">Meet <em>CMSLight</em> —<br>content, made light.</h2>
+      </div>
+      <div class="fade-up" style="transition-delay:.1s">
+        <p class="product-lead">
+          CMSLight is our own lightweight, API-first content management system. Organise content by company, manage users and access in one place, and deliver it anywhere through clean CMSLight APIs — without the weight of an enterprise DXP.
+        </p>
+        <ul class="product-features">
+          <li>API-first content delivery</li>
+          <li>Company-based content structure</li>
+          <li>Built-in user management</li>
+          <li>Step-by-step documentation</li>
+        </ul>
+        <a class="btn-primary" href="https://www.cmslight.cloud" target="_blank" rel="noopener">Visit cmslight.cloud</a>
+      </div>
+    </div>
+
+    <div class="product-subhead fade-up">// Built with CMSLight</div>
+    <div class="product-projects">
+      <a class="pproj fade-up" href="https://skhconsulting.com.au" target="_blank" rel="noopener">
+        <div class="pproj-media">
+          <img class="cover"
+            src="https://res.cloudinary.com/dibd3mb4o/image/upload/w_1000,ar_16:9,c_fill,g_auto,e_sharpen/v1726057141/EngSite/Home_screen_picture_hgvxsn.jpg"
+            alt="SKH Consulting — civil infrastructure engineering" />
+          <div class="pproj-logo-badge">
+            <img src="https://res.cloudinary.com/dibd3mb4o/image/upload/v1725454407/EngSite/company_logo_tnkleh.jpg" alt="SKH Consulting logo" />
+          </div>
+        </div>
+        <div class="pproj-body">
+          <span class="pproj-tag">Engineering · Civil Infrastructure</span>
+          <div class="pproj-title">SKH Consulting</div>
+          <p class="pproj-desc">"Transforming your vision into engineered solutions for civil infrastructure." A services-led engineering site with its content managed and delivered through CMSLight.</p>
+          <span class="pproj-link">skhconsulting.com.au ↗</span>
+        </div>
+      </a>
+
+      <a class="pproj fade-up" style="transition-delay:.1s" href="https://www.cmslight.cloud" target="_blank" rel="noopener">
+        <div class="pproj-media logo-stage">
+          <img src="https://www.cmslight.cloud/images/light-cms-logo.png" alt="CMSLight logo" />
+        </div>
+        <div class="pproj-body">
+          <span class="pproj-tag">SaaS · Product Platform</span>
+          <div class="pproj-title">CMSLight Cloud</div>
+          <p class="pproj-desc">The CMSLight platform itself — dashboard, user management and API documentation, running on the same lightweight engine we ship to clients.</p>
+          <span class="pproj-link">cmslight.cloud ↗</span>
+        </div>
+      </a>
+    </div>
+  </section>
 
   <!-- ── HERO ── -->
   <section id="home">
